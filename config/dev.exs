@@ -14,9 +14,7 @@ config :goatmire, Goatmire.Repo,
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
 config :goatmire, GoatmireWeb.Endpoint,
-  # Binding to loopback ipv4 address prevents access from other machines.
-  # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
+  http: [ip: {0, 0, 0, 0}, port: String.to_integer(System.get_env("PORT") || "4000")],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
@@ -83,3 +81,19 @@ config :phoenix_live_view,
 
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false
+
+# MinIO (local S3) config for development
+# Uses mDNS hostname - works for both local (via hosts) and network devices
+minio_host = System.get_env("MINIO_HOST") || "pepe-laptop.local"
+
+config :ex_aws,
+  json_codec: Jason,
+  access_key_id: "minioadmin",
+  secret_access_key: "minioadmin"
+
+config :ex_aws, :s3,
+  scheme: "http://",
+  host: minio_host,
+  port: 9000,
+  region: "us-east-1",
+  bucket: "goatmire"

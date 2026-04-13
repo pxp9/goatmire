@@ -8,7 +8,15 @@ defmodule Goatmire.MediaTest do
 
     import Goatmire.MediaFixtures
 
-    @invalid_attrs %{s3_key: nil, thumbnail_key: nil, dithered_key: nil, alt_text: nil, accept_terms: nil, approved_at: nil, rejected_at: nil}
+    @invalid_attrs %{
+      s3_key: nil,
+      thumbnail_key: nil,
+      dithered_key: nil,
+      alt_text: nil,
+      accept_terms: nil,
+      approved_at: nil,
+      rejected_at: nil
+    }
 
     test "list_images/0 returns all images" do
       image = image_fixture()
@@ -21,7 +29,15 @@ defmodule Goatmire.MediaTest do
     end
 
     test "create_image/1 with valid data creates a image" do
-      valid_attrs = %{s3_key: "some s3_key", thumbnail_key: "some thumbnail_key", dithered_key: "some dithered_key", alt_text: "some alt_text", accept_terms: true, approved_at: ~U[2025-08-30 15:00:00Z], rejected_at: ~U[2025-08-30 15:00:00Z]}
+      valid_attrs = %{
+        s3_key: "some s3_key",
+        thumbnail_key: "some thumbnail_key",
+        dithered_key: "some dithered_key",
+        alt_text: "some alt_text",
+        accept_terms: true,
+        approved_at: ~U[2025-08-30 15:00:00Z],
+        rejected_at: ~U[2025-08-30 15:00:00Z]
+      }
 
       assert {:ok, %Image{} = image} = Media.create_image(valid_attrs)
       assert image.s3_key == "some s3_key"
@@ -39,7 +55,16 @@ defmodule Goatmire.MediaTest do
 
     test "update_image/2 with valid data updates the image" do
       image = image_fixture()
-      update_attrs = %{s3_key: "some updated s3_key", thumbnail_key: "some updated thumbnail_key", dithered_key: "some updated dithered_key", alt_text: "some updated alt_text", accept_terms: false, approved_at: ~U[2025-08-31 15:00:00Z], rejected_at: ~U[2025-08-31 15:00:00Z]}
+
+      update_attrs = %{
+        s3_key: "some updated s3_key",
+        thumbnail_key: "some updated thumbnail_key",
+        dithered_key: "some updated dithered_key",
+        alt_text: "some updated alt_text",
+        accept_terms: false,
+        approved_at: ~U[2025-08-31 15:00:00Z],
+        rejected_at: ~U[2025-08-31 15:00:00Z]
+      }
 
       assert {:ok, %Image{} = image} = Media.update_image(image, update_attrs)
       assert image.s3_key == "some updated s3_key"

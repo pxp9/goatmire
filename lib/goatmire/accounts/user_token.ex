@@ -3,6 +3,9 @@ defmodule Goatmire.Accounts.UserToken do
   import Ecto.Query
   alias Goatmire.Accounts.UserToken
 
+  @primary_key {:id, :binary_id, autogenerate: true}
+  @foreign_key_type :binary_id
+
   @hash_algorithm :sha256
   @rand_size 32
 

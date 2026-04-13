@@ -94,6 +94,20 @@ defmodule GoatmireWeb.DeviceConfigLive do
             </fieldset>
 
             <fieldset class="fieldset px-2">
+              <legend class="fieldset-legend">
+                QR display settings (optional)
+              </legend>
+              <div class="px-2">
+                <.input
+                  field={f[:qr_link]}
+                  type="url"
+                  label="QR link"
+                  placeholder="https://example.com"
+                />
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset px-2">
               <legend class="fieldset-legend">Preview</legend>
               <div class="px-2">
                 <.async_result :let={preview} assign={@preview}>
@@ -132,6 +146,7 @@ defmodule GoatmireWeb.DeviceConfigLive do
           |> Map.put_new("greeting_size", 24)
           |> Map.put_new("company_size", 24)
           |> Map.put_new("spacing", 24)
+          |> Map.put_new("qr_link", "")
 
         socket =
           socket

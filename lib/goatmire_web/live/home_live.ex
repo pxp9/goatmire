@@ -56,7 +56,7 @@ defmodule GoatmireWeb.HomeLive do
             </div>
             <.input
               field={f[:alt_text]}
-              label="Image description (alt text)"
+              label="Image description (alt text - minimum 20 characters)"
               phx-debounce="blur"
               required
             />

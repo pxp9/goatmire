@@ -54,6 +54,55 @@ defmodule Goatmire.Media do
       {:error, %Ecto.Changeset{}}
 
   """
+  def create_image(attrs) do
+    %Image{}
+    |> Image.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a image.
+
+  ## Examples
+
+      iex> update_image(image, %{field: new_value})
+      {:ok, %Image{}}
+
+      iex> update_image(image, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_image(%Image{} = image, attrs) do
+    image
+    |> Image.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Returns all images.
+
+  ## Examples
+
+      iex> list_images()
+      [%Image{}, ...]
+
+  """
+  def list_images do
+    Repo.all(Image)
+  end
+
+  @doc """
+  Creates a image and processes it.
+
+  ## Examples
+
+      iex> create_and_process_image(%{field: value})
+      {:ok, %Image{}}
+
+      iex> create_and_process_image(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
   def create_and_process_image(attrs) do
     %Image{}
     |> Image.new_changeset(attrs)
@@ -72,15 +121,12 @@ defmodule Goatmire.Media do
   end
 
   @doc """
-  Updates a image.
+  Updates image processing keys.
 
   ## Examples
 
-      iex> update_image(image, %{field: new_value})
+      iex> update_image_keys(image, %{dithered_key: "..."})
       {:ok, %Image{}}
-
-      iex> update_image(image, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
 
   """
   def update_image_keys(%Image{} = image, attrs) do
